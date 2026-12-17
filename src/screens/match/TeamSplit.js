@@ -6,6 +6,7 @@ import { useSession } from '../../state/session';
 import { useNextMatch, useRoster } from '../../hooks/data';
 import { api } from '../../api/endpoints';
 import { maxTeamCount, sameTeams, suggestTeamCount, teamLook, teamTotals } from '../../lib/teams';
+import ScorekeeperCard from '../../components/ScorekeeperCard';
 import { useTheme } from '../../theme/ThemeProvider';
 import { row } from '../../theme/rtl';
 
@@ -170,6 +171,10 @@ export default function TeamSplit() {
                 </View>
               ) : <Text variant="caption" tone="muted">בחרו שחקן ואז קבוצה כדי לשבץ.</Text>}
             </Card>
+          ) : null}
+
+          {!dirty && serverTeams.length && published ? (
+            <ScorekeeperCard match={match} teams={serverTeams} byId={byId} confirmedIds={confirmed.map((m) => m.user_id)} />
           ) : null}
 
           <View style={{ gap: 10 }}>

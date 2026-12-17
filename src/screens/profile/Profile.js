@@ -5,6 +5,7 @@ import { Avatar, Button, Card, Field, PasswordMeter, Pressable, Screen, Sheet, S
 import { useSession } from '../../state/session';
 import { api } from '../../api/endpoints';
 import { uploadPicture } from '../../lib/pictures';
+import PositionPicker from '../../components/PositionPicker';
 import { useTheme } from '../../theme/ThemeProvider';
 import { row } from '../../theme/rtl';
 
@@ -19,6 +20,13 @@ export default function Profile() {
   const [newP, setNewP] = useState('');
   const [err, setErr] = useState({});
   const [saving, setSaving] = useState(false);
+  const [pos, setPos] = useState({ positions: me.positions || [], main: me.main_position || null });
+  const [savingPos, setSavingPos] = useState(false);
+  const posChanged = (pos.positions || []).join() !== (me.positions || []).join() || (pos.main || null) !== (me.main_position || null);
+  const savePositions = async () => {
+    setSavingPos(true);
+    try { await api.setPositions(pos.positions, pos.main || undefined); await refresh(); toast.success('התפקידים נשמרו'); } catch (e) { toast.error(e.message); } finally { setSavingPos(false); }
+  };
 
   const changePicture = async () => {
     const r = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], allowsEditing: true, aspect: [1, 1], quality: 0.6 });
@@ -65,6 +73,12 @@ export default function Profile() {
             <View key={l} style={{ width: '31%', flexGrow: 1, backgroundColor: colors.surfaceAlt, borderRadius: 14, paddingVertical: 12 }}><Stat label={l} value={v ?? 0} /></View>
           ))}
         </View>
+      </Card>
+      <Card style={{ gap: 12 }}>
+        <Text variant="heading">איפה אני אוהב לשחק</Text>
+        <Text variant="caption" tone="muted">המנהל והחברים רואים את זה כשהם מחלקים קבוצות ובוחרים שוער.</Text>
+        <PositionPicker positions={pos.positions} main={pos.main} onChange={setPos} />
+        {posChanged ? <Button title="שמור תפקידים" icon="save-outline" onPress={savePositions} loading={savingPos} /> : null}
       </Card>
       <Button title="שינוי סיסמה" icon="key-outline" variant="soft" onPress={() => setPwd(true)} />
       <Button title="התנתק" icon="log-out-outline" variant="ghost" onPress={out} />

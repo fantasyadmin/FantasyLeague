@@ -1,6 +1,7 @@
 import React from 'react';
 import { View } from 'react-native';
 import { Avatar, Sheet, Stat, Text } from '../ui';
+import { PositionTags } from './PositionPicker';
 import { useTheme } from '../theme/ThemeProvider';
 import { row } from '../theme/rtl';
 
@@ -21,6 +22,12 @@ export default function PlayerSheet({ player, onClose }) {
           <Text variant="caption" tone="muted">מחיר השחקן</Text>
         </View>
       </View>
+      {(p.positions || []).length ? (
+        <View style={{ gap: 6 }}>
+          <Text variant="label" tone="muted">אוהב לשחק</Text>
+          <PositionTags positions={p.positions} main={p.main_position} />
+        </View>
+      ) : null}
       <View style={[row, { flexWrap: 'wrap', gap: 12 }]}>
         {stats.map(([label, value]) => (
           <View key={label} style={{ width: '31%', flexGrow: 1, backgroundColor: colors.surfaceAlt, borderRadius: 14, paddingVertical: 14 }}>

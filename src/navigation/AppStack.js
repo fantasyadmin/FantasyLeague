@@ -18,15 +18,24 @@ import SellPlayers from '../screens/team/SellPlayers';
 import Compare from '../screens/team/Compare';
 import TeamSplit from '../screens/match/TeamSplit';
 import LiveAlerts from '../components/LiveAlerts';
+import GameHost from '../components/GameHost';
+import Onboarding from '../screens/onboarding/Onboarding';
+import GameSetup from '../screens/match/GameSetup';
+import LiveGame from '../screens/match/LiveGame';
+import { useSession } from '../state/session';
 
 const Stack = createNativeStackNavigator();
 
 export function AppStack() {
+  const { me } = useSession();
   return (
     <>
     <LiveAlerts />
-    <Stack.Navigator screenOptions={{ headerShown: false }}>
+    <Stack.Navigator initialRouteName={me && me.onboarded === false ? 'Onboarding' : 'Tabs'} screenOptions={{ headerShown: false }}>
       <Stack.Screen name="Tabs" component={Tabs} />
+      <Stack.Screen name="Onboarding" component={Onboarding} options={{ gestureEnabled: false }} />
+      <Stack.Screen name="GameSetup" component={GameSetup} />
+      <Stack.Screen name="LiveGame" component={LiveGame} />
       <Stack.Screen name="Profile" component={Profile} />
       <Stack.Screen name="ExistingMatch" component={ExistingMatch} />
       <Stack.Screen name="PlaceResults" component={PlaceResults} />
@@ -44,6 +53,7 @@ export function AppStack() {
       <Stack.Screen name="SellPlayers" component={SellPlayers} />
       <Stack.Screen name="Compare" component={Compare} />
     </Stack.Navigator>
+    <GameHost />
     </>
   );
 }

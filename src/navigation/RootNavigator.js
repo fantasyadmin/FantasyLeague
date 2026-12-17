@@ -7,6 +7,7 @@ import { useSession } from '../state/session';
 import { Logo, EmptyState, Button } from '../ui';
 import { AuthStack } from './AuthStack';
 import { AppStack } from './AppStack';
+import { navigationRef } from './ref';
 
 const Root = createNativeStackNavigator();
 
@@ -39,7 +40,7 @@ export function RootNavigator() {
   const theme = { ...base, colors: { ...base.colors, background: colors.bg, card: colors.surface, text: colors.text, border: colors.border, primary: colors.link } };
 
   return (
-    <NavigationContainer theme={theme}>
+    <NavigationContainer ref={navigationRef} theme={theme}>
       {status === 'loading' ? <Splash /> : status === 'error' ? <Offline /> : (
         <Root.Navigator screenOptions={{ headerShown: false, animation: 'fade' }}>
           {status === 'in' ? <Root.Screen name="App" component={AppStack} /> : <Root.Screen name="Auth" component={AuthStack} />}
