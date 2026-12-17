@@ -33,7 +33,7 @@ export function EventRow({ e, onVoid }) {
     <View style={[row, { alignItems: 'center', gap: 10, minHeight: 40, opacity: e.voided ? 0.45 : 1 }]}>
       <Text variant="number" tone="muted" style={{ width: 34, fontSize: 14, lineHeight: 20 }}>{minuteOf(e)}</Text>
       <Icon name={l.icon} size={18} tone={l.tone} />
-      <Text variant={scoring ? 'bodyStrong' : 'body'} tone={scoring ? 'text' : 'muted'} style={[{ flex: 1 }, e.voided && { textDecorationLine: 'line-through' }]}>{l.text}{e.pending ? '  ·  ממתין לשליחה' : ''}</Text>
+      <Text variant={scoring ? 'bodyStrong' : 'body'} tone={scoring ? 'text' : 'muted'} style={[{ flex: 1 }, e.voided && { textDecorationLine: 'line-through' }]}>{l.text}{e.pending ? '  ·  ממתין לשליחה' : ''}{e.after_end ? '  ·  תוקן אחרי הסיום' : ''}</Text>
       {scoring && onVoid ? (
         <Pressable onPress={() => onVoid(e)} accessibilityLabel={e.voided ? 'שחזר אירוע' : 'בטל אירוע'} hitSlop={8}>
           <View style={{ minHeight: 36, paddingHorizontal: 10, borderRadius: 12, backgroundColor: colors.surfaceAlt, alignItems: 'center', justifyContent: 'center' }}>
