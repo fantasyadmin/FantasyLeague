@@ -1,49 +1,30 @@
 {
   "expo": {
     "name": "Fantasy League צ'כונה",
-    "slug": "Fantasy_League_Hood",
+    "slug": "fantasy-league-schoona",
+    "scheme": "fantasyleague",
     "version": "2.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
-    "splash": {
-      "image": "./assets/splash.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
-    },
-    "plugins": [
-      [
-        "expo-notifications",
-        {
-          "icon": "./assets/icon.png",
-          "color": "#ffffff",
-          "sounds": []
-        }
-      ]
-    ],
-    "updates": {
-      "fallbackToCacheTimeout": 0
-    },
-    "assetBundlePatterns": [
-      "**/*"
-    ],
+    "newArchEnabled": true,
+    "splash": { "image": "./assets/splash.png", "resizeMode": "contain", "backgroundColor": "#0A2540" },
+    "assetBundlePatterns": ["**/*"],
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "il.ac.ruppin.fantasyleague",
+      "infoPlist": {
+        "NSContactsUsageDescription": "כדי להזמין חברים לליגה בהודעה",
+        "NSPhotoLibraryUsageDescription": "כדי לבחור תמונת פרופיל",
+        "NSLocationWhenInUseUsageDescription": "כדי להציג את מיקומך במפת המשחק"
+      }
     },
     "android": {
-      "config": {
-        "googleMaps": {
-          "apiKey": "AIzaSyD62Jx7fjQNq4I-f_-bEzC8LMLMIVnT_rc"
-        }
-      },
-      "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#FFFFFF"
-      },
-      "package": "com.dor99.Fantasy_League_Hood"
+      "package": "il.ac.ruppin.fantasyleague",
+      "adaptiveIcon": { "foregroundImage": "./assets/adaptive-icon.png", "backgroundColor": "#0A2540" },
+      "permissions": ["READ_CONTACTS", "ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION", "POST_NOTIFICATIONS"]
     },
-    "web": {
-      "favicon": "./assets/favicon.png"
-    }
+    "web": { "bundler": "metro", "favicon": "./assets/favicon.png" },
+    "plugins": ["expo-secure-store", "expo-font", ["expo-contacts", { "contactsPermission": "כדי להזמין חברים לליגה בהודעה" }], ["expo-image-picker", { "photosPermission": "כדי לבחור תמונת פרופיל" }], "expo-notifications"]
   }
 }
