@@ -29,15 +29,15 @@ export default function Profile() {
   };
 
   const changePicture = async () => {
-    const r = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], allowsEditing: true, aspect: [1, 1], quality: 0.6 });
+    const r = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], allowsEditing: true, aspect: [1, 1], quality: 0.6, base64: true });
     if (r.canceled) return;
     setUploading(true);
     try {
-      const url = await uploadPicture(r.assets[0].uri);
+      const url = await uploadPicture(r.assets[0]);
       await api.editPlayer(user.id, url);
       await refresh();
       toast.success('תמונת הפרופיל עודכנה');
-    } catch (e) { toast.error('לא הצלחנו להעלות את התמונה. נסה שוב.'); } finally { setUploading(false); }
+    } catch (e) { console.warn('[upload picture]', e && e.message, e && e.stack); toast.error(`לא הצלחנו להעלות את התמונה (${e && e.message ? e.message : 'שגיאה'})`); } finally { setUploading(false); }
   };
 
   const savePassword = async () => {

@@ -46,15 +46,15 @@ export default function Onboarding({ navigation }) {
   const go = (n) => { setStep(n); api.setOnboarding({ step: n }).catch(() => {}); };
 
   const pick = async () => {
-    const r = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], allowsEditing: true, aspect: [1, 1], quality: 0.6 });
+    const r = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], allowsEditing: true, aspect: [1, 1], quality: 0.6, base64: true });
     if (r.canceled) return;
     setUploading(true);
     try {
-      const url = await uploadPicture(r.assets[0].uri);
+      const url = await uploadPicture(r.assets[0]);
       await api.editPlayer(user.id, url);
       await refresh();
       toast.success('התמונה נשמרה');
-    } catch (e) { toast.error('לא הצלחנו להעלות את התמונה. אפשר לנסות שוב מהפרופיל.'); } finally { setUploading(false); }
+    } catch (e) { console.warn('[upload picture]', e && e.message); toast.error(`לא הצלחנו להעלות את התמונה (${e && e.message ? e.message : 'שגיאה'})`); } finally { setUploading(false); }
   };
 
   const savePositions = async () => {

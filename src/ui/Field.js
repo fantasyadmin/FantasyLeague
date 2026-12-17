@@ -51,6 +51,7 @@ export function Field({ label, value, onChangeText, error, hint, secure, icon, m
               minHeight: multiline ? 96 : 48,
               textAlignVertical: multiline ? 'top' : 'center',
               writingDirection: 'rtl',
+              textAlign: 'right',
               outlineStyle: 'none',
             },
             inputStyle,
