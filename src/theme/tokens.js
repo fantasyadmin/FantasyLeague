@@ -29,11 +29,12 @@ export const lightColors = {
   action: brand.coralDeep,
   onAction: '#FFFFFF',
   link: '#2554C7',
-  success: '#17824F',
+  success: '#13723F', // 5.5:1 on successBg (#17824F was 4.3 there)
   successBg: '#E3F5EC',
   danger: '#B42318',
   dangerBg: '#FDECEA',
   warningBg: '#FFF4D6',
+  goldInk: '#946200', // gold for icons on light surfaces (brand gold is only 1.6:1 there)
   header: brand.navy,
   onHeader: '#FFFFFF',
   onHeaderMuted: '#B9CDE0',
@@ -60,6 +61,7 @@ export const darkColors = {
   danger: '#FF8A7D',
   dangerBg: '#3C1512',
   warningBg: '#3D3210',
+  goldInk: brand.gold,
   header: '#0A2540',
   onHeader: '#FFFFFF',
   onHeaderMuted: '#9DB4C8',

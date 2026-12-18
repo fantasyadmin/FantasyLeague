@@ -38,7 +38,7 @@ export default function BuyPlayers({ navigation }) {
   };
 
   return (
-    <Screen title="קניית שחקן לקבוצת הפנטזי" onRefresh={q.refetch} refreshing={q.isRefetching}>
+    <Screen title="קניית שחקן" onRefresh={q.refetch} refreshing={q.isRefetching}>
       <Card>
         <View style={[row, { justifyContent: 'space-around' }]}>
           <Stat value={budget} label="תקציב" tone="success" />

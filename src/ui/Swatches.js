@@ -22,12 +22,14 @@ export const shirtLabel = (name) => (SHIRT_COLORS.find((c) => c.name === name) |
 export function Swatches({ value, onChange, label }) {
   const { colors } = useTheme();
   return (
-    <View style={[row, { flexWrap: 'wrap', gap: 8 }]} accessibilityRole="radiogroup" accessibilityLabel={label}>
+    // all 7 colours on one row: equal slots, the circle is up to 40 and shrinks on narrow phones (it used to wrap 6 + 1)
+    <View style={[row, { gap: 4 }]} accessibilityRole="radiogroup" accessibilityLabel={label}>
       {SHIRT_COLORS.map((c) => {
         const on = value === c.name;
         return (
-          <Pressable key={c.name} onPress={() => onChange(c.name)} accessibilityLabel={c.label} accessibilityState={{ selected: on }} hitSlop={4}>
-            <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: c.hex, borderWidth: on ? 3 : 1, borderColor: on ? colors.link : colors.border, alignItems: 'center', justifyContent: 'center' }}>
+          <Pressable key={c.name} onPress={() => onChange(c.name)} accessibilityLabel={c.label} accessibilityState={{ selected: on }}
+            style={{ flex: 1, minHeight: 44, alignItems: 'center', justifyContent: 'center' }}>
+            <View style={{ width: '100%', maxWidth: 40, aspectRatio: 1, borderRadius: 20, backgroundColor: c.hex, borderWidth: on ? 3 : 1, borderColor: on ? colors.link : colors.border, alignItems: 'center', justifyContent: 'center' }}>
               {on ? <Icon name="checkmark" size={22} color={c.name === 'yellow' || c.name === 'whitesmoke' ? '#111827' : '#FFFFFF'} /> : null}
             </View>
           </Pressable>

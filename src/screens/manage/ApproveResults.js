@@ -31,7 +31,7 @@ export default function ApproveResults() {
   const player = open ? who(open.user_id) : null;
 
   return (
-    <Screen title="תוצאות ממתינות לאישור" onRefresh={q.refetch} refreshing={q.isRefetching}>
+    <Screen title="תוצאות לאישור" onRefresh={q.refetch} refreshing={q.isRefetching}>
       {q.isLoading ? <SkeletonList rows={4} /> : q.isError ? (
         <EmptyState icon="cloud-offline-outline" title="לא הצלחנו לטעון" message={q.error.message} actionLabel="נסה שוב" onAction={q.refetch} />
       ) : list.length === 0 ? (

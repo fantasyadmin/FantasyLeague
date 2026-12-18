@@ -22,6 +22,12 @@ export default function EditLeague({ navigation }) {
   const invalidate = useInvalidateGame();
   const [help, setHelp] = useState(false);
   const [busy, setBusy] = useState(false);
+  const { me, refresh } = useSession();
+  const [lenOpen, setLenOpen] = useState(false);
+  const minutes = (me && me.default_game_minutes) || 20;
+  const setLength = async (m) => {
+    try { await api.gameSettings({ league_id: league.id, default_game_minutes: m }); await refresh(); toast.success(`אורך משחק: ${m} דקות`); setLenOpen(false); } catch (e) { toast.error(e.message); }
+  };
 
   const reset = async () => {
     const ok = await confirm({
@@ -38,6 +44,7 @@ export default function EditLeague({ navigation }) {
     <Screen title="הגדרות ליגה" subtitle={league.name}>
       <View style={{ gap: 10 }}>
         <ListRow title="הוסף / שנה כתובת צ'אט" subtitle="קישור לקבוצת הוואטסאפ" leading={<Icon name="chatbubbles-outline" size={24} tone="primary" />} chevron onPress={() => navigation.navigate('EditLeagueDetails')} />
+        <ListRow title="אורך משחק" subtitle={`${minutes} דקות. הטיימר של המשחק החי נספר לפי זה`} leading={<Icon name="timer-outline" size={24} tone="primary" />} chevron onPress={() => setLenOpen(true)} />
         <ListRow title="הפוך שחקן למנהל ליגה" leading={<Icon name="ribbon-outline" size={24} tone="primary" />} chevron onPress={() => navigation.navigate('NominateManager')} />
         <ListRow title="הסרת שחקן מהליגה" leading={<Icon name="person-remove-outline" size={24} tone="primary" />} chevron onPress={() => navigation.navigate('ManagePlayers')} />
         <ListRow title="הסבר על ניהול ליגה" leading={<Icon name="help-circle-outline" size={24} tone="primary" />} chevron onPress={() => setHelp(true)} />
@@ -47,6 +54,12 @@ export default function EditLeague({ navigation }) {
         <Text tone="muted">איפוס מוחק את כל המשחקים, הציונים וקבוצות הפנטזי של הליגה. כל השחקנים מתחילים מחדש.</Text>
         <Button title="איפוס תוצאות הליגה" variant="danger" onPress={reset} loading={busy} />
       </Card>
+      <Sheet visible={lenOpen} onClose={() => setLenOpen(false)} title="אורך משחק">
+        <Text tone="muted">כמה דקות נמשך משחק אחד. אפשר לשנות לכל משחק בנפרד לפני שריקת הפתיחה.</Text>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+          {[8, 10, 12, 15, 20, 25, 30, 45].map((m) => <Button key={m} title={`${m}'`} small variant={m === minutes ? 'secondary' : 'soft'} onPress={() => setLength(m)} />)}
+        </View>
+      </Sheet>
       <Sheet visible={help} onClose={() => setHelp(false)} title="איך מנהלים ליגה?">
         {HELP.map((t) => <Text key={t}>{t}</Text>)}
         <Button title="הבנתי" onPress={() => setHelp(false)} />

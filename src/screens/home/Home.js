@@ -10,6 +10,7 @@ import { scheduleMatchReminder } from '../../lib/reminders';
 import MatchTicket from '../../components/MatchTicket';
 import MenuButton from '../../components/MenuButton';
 import AttendanceCard from '../../components/AttendanceCard';
+import TonightCard from '../../components/TonightCard';
 import { useTheme } from '../../theme/ThemeProvider';
 import { row } from '../../theme/rtl';
 import { myPlace } from '../../lib/standings';
@@ -29,7 +30,7 @@ function HudStat({ value, label, icon, onPress }) {
 }
 
 export default function Home({ navigation }) {
-  const { user, league, team, members, refresh, refreshing, switchLeague } = useSession();
+  const { user, league, team, members, me, refresh, refreshing, switchLeague } = useSession();
   const place = myPlace(members, user.id);
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
@@ -88,8 +89,8 @@ export default function Home({ navigation }) {
           <HudStat icon="star-outline" value={team.points ?? 0} label="נקודות פנטזי" onPress={() => navigation.navigate('Tabs', { screen: 'Team' })} />
           <HudStat icon="wallet-outline" value={team.budget ?? 0} label="תקציב" onPress={() => navigation.navigate('Tabs', { screen: 'Team' })} />
         </View>
-        <Pressable onPress={() => setLeagues(true)} haptic accessibilityLabel={`ליגה ${league.name}`}>
-          <View style={[row, { alignItems: 'center', gap: 6 }]}>
+        <Pressable onPress={() => setLeagues(true)} haptic accessibilityLabel={`ליגה ${league.name}, החלפת ליגה`}>
+          <View style={[row, { alignItems: 'center', gap: 6, minHeight: 44 }]}>
             <Icon name="trophy-outline" size={16} color="#B9CDE0" />
             <Text variant="label" tone="onHeaderMuted" numberOfLines={1} style={{ flexShrink: 1 }}>{league.name}</Text>
             <Icon name="chevron-down" size={16} color="#B9CDE0" />
@@ -97,6 +98,19 @@ export default function Home({ navigation }) {
         </Pressable>
       </View>
 
+      <TonightCard navigation={navigation} />
+      {!user.picture || !(me.positions && me.positions.length) ? (
+        <Pressable onPress={() => navigation.navigate('Profile')} accessibilityLabel="השלם את הפרופיל">
+          <View style={[row, { alignItems: 'center', gap: 12, padding: 14, borderRadius: 20, backgroundColor: colors.warningBg, borderWidth: 1, borderColor: colors.border }]}>
+            <Icon name="person-circle-outline" size={30} tone="primary" />
+            <View style={{ flex: 1 }}>
+              <Text variant="bodyStrong">השלם את הפרופיל</Text>
+              <Text variant="caption" tone="muted">{!user.picture && !(me.positions && me.positions.length) ? 'הוסף תמונה ובחר באילו תפקידים אתה אוהב לשחק' : !user.picture ? 'הוסף תמונה כדי שיזהו אותך' : 'בחר באילו תפקידים אתה אוהב לשחק, כדי שיבחרו אותך נכון'}</Text>
+            </View>
+            <Icon name="chevron-back" size={20} tone="muted" />
+          </View>
+        </Pressable>
+      ) : null}
       <MatchTicket
         match={next.data}
         isManager={league.isManager}

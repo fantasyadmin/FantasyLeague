@@ -21,7 +21,7 @@ export function Text({ variant = 'body', tone = 'text', style, center, children,
   return (
     <RNText
       {...rest}
-      style={[type[variant], { color, writingDirection: 'rtl' }, center && { textAlign: 'center' }, style]}
+      style={[type[variant], { color, writingDirection: 'rtl', textAlign: 'right' }, center && { textAlign: 'center' }, style]}
     >
       {children}
     </RNText>

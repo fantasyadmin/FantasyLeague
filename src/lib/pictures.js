@@ -1,3 +1,4 @@
+import { Platform } from 'react-native';
 import { api } from '../api/endpoints';
 
 const CLOUD_PREFIX = 'https://res.cloudinary.com/';
@@ -19,14 +20,19 @@ export function usePictureUrl(picture, size) {
 }
 
 /** Uploads a local image straight to Cloudinary with a signature from our server. Returns the stored URL. */
-export async function uploadPicture(uri) {
+export async function uploadPicture(asset) {
+  const uri = asset.uri;
   const sig = await api.uploadSignature();
-  const blob = await (await fetch(uri)).blob();
   const form = new FormData();
-  form.append('file', blob, 'profile.jpg');
+  if (Platform.OS === 'web') {
+    form.append('file', await (await fetch(uri)).blob(), 'profile.jpg');
+  } else {
+    // Native FormData cannot carry a file in this Expo version, but Cloudinary accepts the image as a data URI string.
+    form.append('file', `data:image/jpeg;base64,${asset.base64}`);
+  }
   ['api_key', 'timestamp', 'signature', 'folder', 'public_id', 'overwrite', 'invalidate'].forEach((k) => form.append(k, String(sig[k])));
   const res = await fetch(`https://api.cloudinary.com/v1_1/${sig.cloud_name}/image/upload`, { method: 'POST', body: form });
-  const json = await res.json();
+  const json = await res.json().catch(() => ({}));
   if (!res.ok || !json.secure_url) throw new Error((json.error && json.error.message) || 'upload failed');
   return json.secure_url;
 }

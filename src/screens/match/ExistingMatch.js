@@ -83,7 +83,7 @@ export default function ExistingMatch({ navigation }) {
             <Text variant="heading">עזרים</Text>
             <Button title="טיימר למשחק" icon="stopwatch-outline" variant="soft" onPress={() => navigation.navigate('StopWatch')} />
           </Card>
-          {league.isManager ? <Button title="בטל משחק" variant="ghost" onPress={cancel} /> : null}
+          {league.isManager ? <Button title="בטל משחק" variant="dangerGhost" onPress={cancel} /> : null}
         </>
       )}
 

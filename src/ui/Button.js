@@ -8,7 +8,7 @@ import { radius } from '../theme/tokens';
 import { row } from '../theme/rtl';
 
 /**
- * variant: primary (the one main action of a screen, coral) | secondary (navy) | soft | ghost | danger | success
+ * variant: primary (the one main action of a screen, coral) | secondary (navy) | soft | ghost | danger | dangerGhost | success
  * Min height 52 so every button is a comfortable touch target.
  */
 export function Button({ title, onPress, variant = 'primary', icon, loading, disabled, small, style, accessibilityLabel }) {
@@ -19,6 +19,7 @@ export function Button({ title, onPress, variant = 'primary', icon, loading, dis
     soft: { bg: colors.surfaceAlt, fg: colors.text, border: colors.border },
     ghost: { bg: 'transparent', fg: colors.link, border: 'transparent' },
     danger: { bg: colors.danger, fg: '#FFFFFF', border: 'transparent' },
+    dangerGhost: { bg: 'transparent', fg: colors.danger, border: 'transparent' },   // a quiet but clearly destructive action (cancel a match, log out)
     success: { bg: colors.success, fg: '#FFFFFF', border: 'transparent' },
   }[variant];
   const off = disabled || loading;
