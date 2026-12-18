@@ -54,7 +54,8 @@ export default function ManageTeam({ navigation }) {
 
       <View style={{ gap: 12 }}>
         <Button title="קנה שחקן" icon="add" variant="success" onPress={() => navigation.navigate('BuyPlayers')} />
-        <Button title="מכור שחקן" icon="remove" variant="danger" disabled={count === 0} onPress={() => navigation.navigate('SellPlayers')} />
+        {/* selling is a normal move, not a destructive one: one strong button (buy) per screen; the sale is confirmed in a red dialog */}
+        <Button title="מכור שחקן" icon="remove" variant="soft" disabled={count === 0} onPress={() => navigation.navigate('SellPlayers')} />
         <Button title="השוואת שחקנים" icon="git-compare-outline" variant="soft" onPress={() => navigation.navigate('Compare')} />
       </View>
       <PlayerSheet player={detail} onClose={() => setDetail(null)} />

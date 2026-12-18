@@ -18,7 +18,7 @@ export default function NominateManager({ navigation }) {
   };
 
   return (
-    <Screen title="הפוך שחקן למנהל ליגה">
+    <Screen title="מינוי מנהל ליגה">
       <Text tone="muted">בחר שחקן למינוי לדרגת מנהל ליגה</Text>
       <View style={{ gap: 10 }}>
         {members.filter((m) => m.user_id !== user.id && !m.league_manager).map((m) => (

@@ -2,6 +2,7 @@
 const known = [
   [/Wrong email or password|User not found|Check your email or password/i, 'האימייל או הסיסמה שגויים. בדוק ונסה שוב.'],
   [/Too many failed attempts/i, 'יותר מדי ניסיונות כושלים. נסה שוב בעוד 15 דקות.'],
+  [/Too many emails/i, 'כבר שלחנו כמה מיילים לכתובת הזו. בדקו את תיבת הדואר (גם בספאם) או נסו שוב בעוד שעה.'],
   [/Invalid Confirmation Code/i, 'קוד האימות שגוי. בדוק את המייל ונסה שוב.'],
   [/didn't find any user/i, 'לא מצאנו משתמש עם כתובת המייל הזו. בדקו את הכתובת או הירשמו.'],
   [/Could not send the email|SMTP|SendEmail failed|ForgotPassword failed/i, 'לא הצלחנו לשלוח מייל כרגע. נסו שוב בעוד רגע.'],

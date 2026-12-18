@@ -89,8 +89,8 @@ export default function Home({ navigation }) {
           <HudStat icon="star-outline" value={team.points ?? 0} label="נקודות פנטזי" onPress={() => navigation.navigate('Tabs', { screen: 'Team' })} />
           <HudStat icon="wallet-outline" value={team.budget ?? 0} label="תקציב" onPress={() => navigation.navigate('Tabs', { screen: 'Team' })} />
         </View>
-        <Pressable onPress={() => setLeagues(true)} haptic accessibilityLabel={`ליגה ${league.name}`}>
-          <View style={[row, { alignItems: 'center', gap: 6 }]}>
+        <Pressable onPress={() => setLeagues(true)} haptic accessibilityLabel={`ליגה ${league.name}, החלפת ליגה`}>
+          <View style={[row, { alignItems: 'center', gap: 6, minHeight: 44 }]}>
             <Icon name="trophy-outline" size={16} color="#B9CDE0" />
             <Text variant="label" tone="onHeaderMuted" numberOfLines={1} style={{ flexShrink: 1 }}>{league.name}</Text>
             <Icon name="chevron-down" size={16} color="#B9CDE0" />

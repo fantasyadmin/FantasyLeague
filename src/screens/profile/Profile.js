@@ -81,7 +81,7 @@ export default function Profile() {
         {posChanged ? <Button title="שמור תפקידים" icon="save-outline" onPress={savePositions} loading={savingPos} /> : null}
       </Card>
       <Button title="שינוי סיסמה" icon="key-outline" variant="soft" onPress={() => setPwd(true)} />
-      <Button title="התנתק" icon="log-out-outline" variant="ghost" onPress={out} />
+      <Button title="התנתק" icon="log-out-outline" variant="dangerGhost" onPress={out} />
 
       <Sheet visible={pwd} onClose={() => setPwd(false)} title="שינוי סיסמה">
         <Field label="סיסמה נוכחית" value={oldP} onChangeText={setOldP} secure error={err.old} />

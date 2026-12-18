@@ -2,7 +2,7 @@ import { Linking, Platform } from 'react-native';
 
 export const wazeUrl = (lat, lng) => `https://waze.com/ul?ll=${lat},${lng}&navigate=yes`;
 export const googleMapsUrl = (lat, lng) => `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
-export const appleMapsUrl = (lat, lng) => `http://maps.apple.com/?daddr=${lat},${lng}`;
+export const appleMapsUrl = (lat, lng) => `https://maps.apple.com/?daddr=${lat},${lng}`;
 
 export const openUrl = (url) => Linking.openURL(url).catch(() => {});
 export const mapApps = (lat, lng) => [

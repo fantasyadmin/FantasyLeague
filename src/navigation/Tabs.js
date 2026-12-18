@@ -34,7 +34,8 @@ export function Tabs() {
         tabBarLabelStyle: { fontFamily: fonts.medium, fontSize: 12, lineHeight: 16 },
         tabBarStyle: {
           backgroundColor: colors.surface, borderTopColor: colors.border,
-          height: 66 + insets.bottom, paddingBottom: insets.bottom + 10, paddingTop: 8,
+          // icon 24 + label line 16 + the item's own padding need ~58px, or the label's lower half is cut off
+          height: 74 + insets.bottom, paddingBottom: insets.bottom + 8, paddingTop: 6,
         },
       }}
     >

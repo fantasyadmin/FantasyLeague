@@ -55,7 +55,7 @@ export function PlayerTile({ player, goals = 0, isGk, onPress }) {
         <Text variant="label" numberOfLines={1}>{player.nickname}</Text>
         {player.main_position ? <Text variant="caption" tone="muted" numberOfLines={1}>{positionLabel(player.main_position)}</Text> : null}
       </View>
-      {isGk ? <Icon name="hand-left" size={16} color={colors.gold} /> : null}
+      {isGk ? <Icon name="hand-left" size={16} color={colors.goldInk} /> : null}
       {goals > 0 ? (
         <View style={[row, { alignItems: 'center', gap: 2 }]}>
           <Icon name="football" size={14} tone="success" />

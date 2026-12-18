@@ -294,13 +294,13 @@ function Summary({ st, game, events, names, match }) {
   return (
     <>
       <Card style={{ gap: 8, alignItems: 'center' }}>
-        <Icon name={draw ? 'remove-circle-outline' : 'trophy'} size={34} color={colors.gold} />
+        <Icon name={draw ? 'remove-circle-outline' : 'trophy'} size={34} color={colors.goldInk} />
         <Text variant="heading">{draw ? 'תיקו' : `קבוצה ${teamLook(winner, match).name} ניצחה`}</Text>
         {best ? <Text tone="muted">שחקן המשחק: {names[best[0]]} ({best[1].g === 1 ? 'שער אחד' : `${best[1].g} שערים`}, {best[1].a === 1 ? 'בישול אחד' : `${best[1].a} בישולים`})</Text> : null}
       </Card>
       {game.changed_after_end > 0 ? (
         <Card style={[row, { gap: 10, alignItems: 'center', backgroundColor: colors.warningBg }]}>
-          <Icon name="create-outline" size={20} color={colors.gold} />
+          <Icon name="create-outline" size={20} color={colors.goldInk} />
           <Text style={{ flex: 1 }}>
             {game.changed_after_end === 1 ? 'אירוע אחד שונה' : `${game.changed_after_end} אירועים שונו`} אחרי שריקת הסיום. הם מסומנים ברשימה, כדאי לבדוק לפני השליחה לאישור.
           </Text>

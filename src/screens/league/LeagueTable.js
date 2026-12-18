@@ -42,7 +42,8 @@ export default function LeagueTable() {
           {rows.map((t) => {
             const mine = t.user_id === user.id;
             const squad = [t.pl1, t.pl2, t.pl3, t.pl4].map((a) => a && a[0]).filter(Boolean);
-            const medal = t.place <= 3 ? ['#F2B632', '#9AA5B1', '#C98B4A'][t.place - 1] : null;
+            // the medal stands in for the rank number, so it must stay visible (3:1) on a white row too
+            const medal = t.place <= 3 ? (colors.mode === 'dark' ? ['#F2B632', '#9AA5B1', '#C98B4A'] : ['#B7860B', '#7A8794', '#A86A2E'])[t.place - 1] : null;
             return (
               <Pressable key={t.team_id} onPress={() => setOpen(t)} accessibilityLabel={`מקום ${t.place}, ${t.owner ? t.owner.nickname : ''}, ${t.team_points} נקודות`}>
                 <View style={[row, { alignItems: 'center', gap: 12, minHeight: 68, paddingHorizontal: 14, borderRadius: 16, borderWidth: mine ? 2 : 1, borderColor: mine ? colors.link : colors.border, backgroundColor: mine ? colors.surfaceAlt : colors.surface }]}>

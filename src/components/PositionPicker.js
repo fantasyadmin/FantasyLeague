@@ -16,10 +16,11 @@ export default function PositionPicker({ positions, main, onChange }) {
           const on = positions.includes(p.code);
           const full = !on && p.code !== 'ANY' && positions.filter((x) => x !== 'ANY').length >= MAX_POSITIONS;
           return (
-            <Pressable key={p.code} onPress={() => set(togglePosition(positions, p.code))} disabled={full}
+            // two even columns; "flexible" (the 7th) grows across the last row, which also says it stands alone
+            <Pressable key={p.code} onPress={() => set(togglePosition(positions, p.code))} disabled={full} style={{ flexBasis: '46%', flexGrow: 1 }}
               accessibilityLabel={`${p.label}${on ? ', נבחר' : ''}`} accessibilityState={{ selected: on, disabled: full }}>
               <View style={[row, {
-                minHeight: 52, minWidth: 104, paddingHorizontal: 16, borderRadius: 16, alignItems: 'center', justifyContent: 'center', gap: 8,
+                minHeight: 52, paddingHorizontal: 16, borderRadius: 16, alignItems: 'center', justifyContent: 'center', gap: 8,
                 backgroundColor: on ? colors.primary : colors.surfaceAlt, borderWidth: 1, borderColor: on ? colors.primary : colors.border, opacity: full ? 0.45 : 1,
               }]}>
                 <Icon name={p.icon} size={20} color={on ? colors.onPrimary : colors.text} />
@@ -57,7 +58,7 @@ export function PositionTags({ positions = [], main, size = 'md' }) {
     <View style={[row, { flexWrap: 'wrap', gap: 6 }]}>
       {ordered.map((code) => (
         <View key={code} style={[row, { alignItems: 'center', gap: 4, paddingHorizontal: size === 'sm' ? 8 : 10, paddingVertical: size === 'sm' ? 2 : 4, borderRadius: 999, backgroundColor: colors.surfaceAlt }]}>
-          {code === main && positions.length > 1 ? <Icon name="star" size={size === 'sm' ? 11 : 13} color={colors.gold} /> : null}
+          {code === main && positions.length > 1 ? <Icon name="star" size={size === 'sm' ? 11 : 13} color={colors.goldInk} /> : null}
           <Text variant="caption" style={{ fontFamily: 'Heebo_500Medium' }}>{positionLabel(code)}</Text>
         </View>
       ))}

@@ -78,7 +78,8 @@ export default function Onboarding({ navigation }) {
     <View style={{ flex: 1, backgroundColor: colors.header }}>
       <View style={[row, { alignItems: 'center', justifyContent: 'space-between', paddingTop: insets.top + 12, paddingHorizontal: 20, minHeight: 64 }]}>
         <Dots step={step} />
-        <Pressable onPress={skipAll} accessibilityLabel="דלג על ההיכרות" hitSlop={10}>
+        <Pressable onPress={skipAll} accessibilityLabel="דלג על ההיכרות" hitSlop={6}
+          style={{ minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' }}>
           <Text variant="label" tone="onHeaderMuted">דלג</Text>
         </Pressable>
       </View>
